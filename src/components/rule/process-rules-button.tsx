@@ -162,7 +162,13 @@ export const ProcessRulesButton = () => {
           )}
         </DialogContent>
         <DialogActions>
-          <Button startIcon={<AddRounded />} onClick={add}>
+          <Button
+            startIcon={<AddRounded />}
+            onClick={add}
+            // Without a policy group there is nothing to route a rule to; rendering
+            // would drop the entry, so the user would only see it disappear.
+            disabled={policies.length === 0}
+          >
             {t('rules.page.processRules.add')}
           </Button>
           <Button onClick={() => setOpen(false)}>
