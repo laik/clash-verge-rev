@@ -492,6 +492,7 @@
         "stack": "Tun Stack",
         "device": "Device Name",
         "autoRoute": "Auto Route",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Route Exclude Address",
         "strictRoute": "Strict Route",
         "autoDetectInterface": "Auto Detect Interface",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Settings Applied",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Please enter a valid CIDR block",
         "routeExcludeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.0.0/16 or fd00::/8"
       }

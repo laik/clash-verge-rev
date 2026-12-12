@@ -492,6 +492,7 @@
         "stack": "Tumpukan Tun",
         "device": "Device Name",
         "autoRoute": "Rute Otomatis",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Alamat Pengecualian Rute",
         "strictRoute": "Rute Ketat",
         "autoDetectInterface": "Deteksi Antarmuka Otomatis",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Pengaturan Diterapkan",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Masukkan blok CIDR yang valid",
         "routeExcludeAddressHint": "Hanya CIDR IPv4/IPv6 yang didukung, seperti 192.168.0.0/16 atau fd00::/8"
       }

@@ -492,6 +492,7 @@
         "stack": "TUN-Modus-Stack",
         "device": "Gerätename",
         "autoRoute": "Globale Routing automatisch einstellen",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Routen-Ausnahmeadressen",
         "strictRoute": "Strenges Routing",
         "autoDetectInterface": "Netzwerkschnittstelle automatisch auswählen",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Einstellungen angewendet",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Bitte geben Sie einen gültigen CIDR-Block ein",
         "routeExcludeAddressHint": "Es werden nur IPv4-/IPv6-CIDR-Blöcke unterstützt, z. B. 192.168.0.0/16 oder fd00::/8"
       }

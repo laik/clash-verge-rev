@@ -843,6 +843,65 @@ mod fake_ip_tests {
 
 #[cfg(test)]
 #[allow(clippy::expect_used, clippy::panic, reason = "tests assert by panicking")]
+mod gateway_route_tests {
+    use super::{AuthoritativeFields, Mapping, Value, gui_tun_keys, snapshot_tun};
+
+    fn saved_tun(pairs: &[(&str, Value)]) -> (Mapping, Vec<Value>) {
+        let mut tun = Mapping::new();
+        for (key, value) in pairs {
+            tun.insert(Value::from(*key), value.clone());
+        }
+        let mut clash_config = Mapping::new();
+        clash_config.insert(Value::from("tun"), Value::Mapping(tun.clone()));
+        let keys = gui_tun_keys(&clash_config);
+
+        let mut config = Mapping::new();
+        config.insert(Value::from("tun"), Value::Mapping(tun));
+        (config, keys)
+    }
+
+    #[test]
+    fn a_gateway_route_set_survives_a_profile_script() {
+        // A gateway keeps some devices off the proxy, so the routed set is saved in
+        // the GUI. A subscription script must not be able to widen the tunnel back
+        // over those devices, or the exclusion the user configured silently stops
+        // working after a profile update.
+        let (config, keys) = saved_tun(&[("route-address", Value::from("192.168.1.0/24"))]);
+        assert!(keys.contains(&Value::from("route-address")));
+
+        let authoritative = AuthoritativeFields::capture(&config, &keys, Mapping::new());
+
+        // The script tries to route everything.
+        let mut config = config;
+        if let Some(Value::Mapping(tun)) = config.get_mut(Value::from("tun")) {
+            tun.insert(Value::from("route-address"), Value::from("0.0.0.0/0"));
+        }
+
+        let config = authoritative.enforce(config);
+        let tun = config
+            .get(Value::from("tun"))
+            .and_then(Value::as_mapping)
+            .expect("tun should survive");
+        assert_eq!(
+            tun.get(Value::from("route-address")),
+            Some(&Value::from("192.168.1.0/24"))
+        );
+    }
+
+    #[test]
+    fn an_unset_route_set_stays_out_of_the_snapshot() {
+        // Only a set the user actually saved is authoritative; an unset one must not
+        // pin the key and block the profile from supplying it.
+        let (config, keys) = saved_tun(&[("mtu", Value::from(1500))]);
+        assert!(!keys.contains(&Value::from("route-address")));
+
+        let snapshot = snapshot_tun(&config, &keys);
+        assert!(snapshot.get(Value::from("route-address")).is_none());
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used, clippy::panic, reason = "tests assert by panicking")]
 mod use_tun_tests {
     use super::{Mapping, Value, use_tun};
 

@@ -492,6 +492,7 @@
         "stack": "مكدس TUN",
         "device": "Device Name",
         "autoRoute": "توجيه تلقائي",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "عناوين مستثناة من التوجيه",
         "strictRoute": "توجيه صارم",
         "autoDetectInterface": "الكشف التلقائي عن الواجهة",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "تم تطبيق الإعدادات",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "يرجى إدخال نطاق CIDR صالح",
         "routeExcludeAddressHint": "يتم دعم CIDR لـ IPv4/IPv6 فقط، مثل 192.168.0.0/16 أو fd00::/8"
       }

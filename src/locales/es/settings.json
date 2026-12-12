@@ -492,6 +492,7 @@
         "stack": "Pila del modo TUN",
         "device": "Device Name",
         "autoRoute": "Configurar enrutamiento global automáticamente",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Direcciones excluidas de ruta",
         "strictRoute": "Enrutamiento estricto",
         "autoDetectInterface": "Detectar automáticamente la interfaz de salida del tráfico",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Ajustes aplicados",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Introduce un bloque CIDR válido",
         "routeExcludeAddressHint": "Solo se admiten bloques CIDR de IPv4/IPv6, como 192.168.0.0/16 o fd00::/8"
       }

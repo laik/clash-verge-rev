@@ -492,6 +492,7 @@
         "stack": "انباشته Tun",
         "device": "Device Name",
         "autoRoute": "مسیر خودکار",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "نشانی‌های مستثنا از مسیردهی",
         "strictRoute": "مسیر دقیق",
         "autoDetectInterface": "تشخیص خودکار رابط",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "تنظیمات اعمال شد",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "لطفاً یک محدوده CIDR معتبر وارد کنید",
         "routeExcludeAddressHint": "فقط CIDRهای IPv4/IPv6 پشتیبانی می‌شوند، مانند 192.168.0.0/16 یا fd00::/8"
       }

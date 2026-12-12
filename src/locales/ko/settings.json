@@ -492,6 +492,7 @@
         "stack": "스택",
         "device": "장치 이름",
         "autoRoute": "자동 라우팅",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "라우트 제외 주소",
         "strictRoute": "엄격 라우팅",
         "autoDetectInterface": "인터페이스 자동 감지",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "설정이 적용되었습니다",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "유효한 CIDR 대역을 입력하세요",
         "routeExcludeAddressHint": "IPv4/IPv6 CIDR만 지원합니다. 예: 192.168.0.0/16 또는 fd00::/8"
       }

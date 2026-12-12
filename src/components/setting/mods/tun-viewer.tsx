@@ -33,7 +33,7 @@ import { StackModeSwitch } from './stack-mode-switch'
 
 const OS = getSystem()
 
-const splitRouteExcludeAddress = (value: string) =>
+const splitAddressList = (value: string) =>
   value
     .split(/[,\n;\r]+/)
     .map((item) => item.trim())
@@ -49,6 +49,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
     stack: 'mips',
     device: OS === 'macos' ? 'utun1024' : 'Mihomo',
     autoRoute: true,
+    routeAddress: '',
     routeExcludeAddress: '',
     autoRedirect: false,
     autoDetectInterface: true,
@@ -58,8 +59,20 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
     dnsMode: '',
   })
 
+  const routeAddressItems = useMemo(
+    () => splitAddressList(values.routeAddress),
+    [values.routeAddress],
+  )
+  const routeAddressError =
+    values.autoRoute &&
+    routeAddressItems.length > 0 &&
+    !areValidIpCidrs(routeAddressItems)
+  const routeAddressHelperText = routeAddressError
+    ? t('settings.modals.tun.messages.invalidRouteAddress')
+    : t('settings.modals.tun.messages.routeAddressHint')
+
   const routeExcludeAddressItems = useMemo(
-    () => splitRouteExcludeAddress(values.routeExcludeAddress),
+    () => splitAddressList(values.routeExcludeAddress),
     [values.routeExcludeAddress],
   )
   const routeExcludeAddressError =
@@ -81,6 +94,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
         stack: clash?.tun.stack ?? 'mips',
         device: clash?.tun.device ?? (OS === 'macos' ? 'utun1024' : 'Mihomo'),
         autoRoute: nextAutoRoute,
+        routeAddress: (clash?.tun['route-address'] ?? []).join(','),
         routeExcludeAddress: (clash?.tun['route-exclude-address'] ?? []).join(
           ',',
         ),
@@ -97,7 +111,13 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
 
   const onSave = useLockFn(async () => {
     try {
+      const routeAddress = routeAddressItems
       const routeExcludeAddress = routeExcludeAddressItems
+
+      if (routeAddressError) {
+        showNotice.error('settings.modals.tun.messages.invalidRouteAddress')
+        return
+      }
 
       if (routeExcludeAddressError) {
         showNotice.error(
@@ -115,6 +135,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
               : 'Mihomo'
             : values.device,
         'auto-route': values.autoRoute,
+        'route-address': routeAddress,
         'route-exclude-address': routeExcludeAddress,
         ...(OS === 'linux'
           ? {
@@ -170,6 +191,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
                   : {}),
                 'auto-detect-interface': true,
                 'dns-hijack': ['any:53'],
+                'route-address': [],
                 'route-exclude-address': [],
                 'dns-mode': '',
                 'strict-route': false,
@@ -179,6 +201,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
                 stack: 'mips',
                 device: OS === 'macos' ? 'utun1024' : 'Mihomo',
                 autoRoute: true,
+                routeAddress: '',
                 routeExcludeAddress: '',
                 autoRedirect: false,
                 autoDetectInterface: true,
@@ -386,6 +409,31 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
             }}
           />
         </ListItem>
+
+        <BaseSplitChipEditor
+          value={values.routeAddress}
+          placeholder="192.168.1.0/24"
+          ariaLabel={t('settings.modals.tun.fields.routeAddress')}
+          disabled={!values.autoRoute}
+          error={routeAddressError}
+          helperText={routeAddressHelperText}
+          onChange={(nextValue) =>
+            setValues((v) => ({ ...v, routeAddress: nextValue }))
+          }
+          renderHeader={(modeToggle) => (
+            <ListItem
+              data-setting-target="settings.modals.tun.fields.routeAddress"
+              sx={{ padding: '5px 2px' }}
+            >
+              <ListItemText
+                primary={t('settings.modals.tun.fields.routeAddress')}
+              />
+              {modeToggle ? (
+                <Box sx={{ marginLeft: 'auto' }}>{modeToggle}</Box>
+              ) : null}
+            </ListItem>
+          )}
+        />
 
         <BaseSplitChipEditor
           value={values.routeExcludeAddress}

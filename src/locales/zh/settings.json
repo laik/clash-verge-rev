@@ -492,6 +492,7 @@
         "stack": "TUN 模式堆栈",
         "device": "虚拟网卡名称",
         "autoRoute": "自动设置全局路由",
+        "routeAddress": "路由地址",
         "routeExcludeAddress": "排除自定义网段",
         "strictRoute": "严格路由",
         "autoDetectInterface": "自动选择流量出口接口",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "设置已应用",
+        "invalidRouteAddress": "请输入有效的 CIDR 网段",
+        "routeAddressHint": "仅支持 IPv4/IPv6 CIDR，例如 192.168.1.0/24 或 fd00::/8。留空表示所有流量都走隧道。",
         "invalidRouteExcludeAddress": "请输入有效的 CIDR 网段",
         "routeExcludeAddressHint": "仅支持 IPv4/IPv6 CIDR，例如 192.168.0.0/16 或 fd00::/8"
       }

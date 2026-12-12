@@ -492,6 +492,7 @@
         "stack": "Tun Yığını",
         "device": "Aygıt Adı",
         "autoRoute": "Otomatik Yönlendirme",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Yönlendirme Hariç Adresler",
         "strictRoute": "Katı Yönlendirme",
         "autoDetectInterface": "Arayüzü Otomatik Algıla",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Ayarlar Uygulandı",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Lütfen geçerli bir CIDR bloğu girin",
         "routeExcludeAddressHint": "Yalnızca IPv4/IPv6 CIDR blokları desteklenir; örneğin 192.168.0.0/16 veya fd00::/8"
       }

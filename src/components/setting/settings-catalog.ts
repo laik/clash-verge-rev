@@ -229,6 +229,10 @@ const settingsCatalog: readonly SettingEntry[] = [
       'auto detect interface TUN 虚拟网卡',
     'settings.modals.tun.fields.dnsHijack': 'dns hijack TUN 虚拟网卡',
     'settings.modals.tun.fields.mtu': 'mtu TUN 虚拟网卡',
+    'settings.modals.tun.fields.routeAddress': {
+      aliases: 'route address TUN 虚拟网卡 路由地址',
+      prerequisite: 'settings.modals.tun.fields.autoRoute',
+    },
     'settings.modals.tun.fields.routeExcludeAddress': {
       aliases: 'route exclude address TUN 虚拟网卡',
       prerequisite: 'settings.modals.tun.fields.autoRoute',

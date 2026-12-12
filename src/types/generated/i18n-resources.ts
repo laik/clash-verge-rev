@@ -1243,13 +1243,16 @@ export interface TranslationResources {
             dnsHijack: string
             dnsMode: string
             mtu: string
+            routeAddress: string
             routeExcludeAddress: string
             stack: string
             strictRoute: string
           }
           messages: {
             applied: string
+            invalidRouteAddress: string
             invalidRouteExcludeAddress: string
+            routeAddressHint: string
             routeExcludeAddressHint: string
           }
           title: string

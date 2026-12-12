@@ -492,6 +492,7 @@
         "stack": "Стек",
         "device": "Device Name",
         "autoRoute": "Авто-маршрутлау",
+        "routeAddress": "Route Address",
         "routeExcludeAddress": "Route Exclude Address",
         "strictRoute": "Катгый маршрутлау",
         "autoDetectInterface": "Интерфейсны автоматик ачыклау",
@@ -507,6 +508,8 @@
       },
       "messages": {
         "applied": "Көйләүләр кулланылды",
+        "invalidRouteAddress": "Please enter a valid CIDR block",
+        "routeAddressHint": "Only IPv4/IPv6 CIDR is supported, such as 192.168.1.0/24 or fd00::/8. Leave empty to route every destination through the tunnel.",
         "invalidRouteExcludeAddress": "Дөрес CIDR блогын кертегез",
         "routeExcludeAddressHint": "IPv4/IPv6 CIDR блоклары гына хуплана, мәсәлән 192.168.0.0/16 яки fd00::/8"
       }
