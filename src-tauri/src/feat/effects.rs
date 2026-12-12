@@ -111,8 +111,9 @@ verge_registry! {
     enable_auto_delay_detection => NoEffect;
     auto_delay_detection_interval_minutes => NoEffect;
     enable_builtin_enhanced => NoEffect;
-    // Rendering absorbs the change, so a reload is enough and the Core keeps its connections.
-    process_rules => NoEffect;
+    // Re-render and hot-reload: the Core keeps its connections, but the new rules
+    // only take effect once the config reaches it.
+    process_rules => [ClashConfig];
     proxy_layout_column => NoEffect;
     test_list => NoEffect;
     auto_log_clean => NoEffect;
