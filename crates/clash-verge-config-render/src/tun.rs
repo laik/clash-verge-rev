@@ -51,6 +51,8 @@ pub(super) const GUI_KEYS: &[&str] = &[
     "stack",
     "device",
     "auto-route",
+    // A gateway keeps some devices off the proxy, so the address set is user-owned.
+    "route-address",
     "route-exclude-address",
     #[cfg(target_os = "linux")]
     "auto-redirect",

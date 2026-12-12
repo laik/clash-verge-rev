@@ -14,7 +14,7 @@ use self::{
     tun::use_tun,
 };
 use clash_verge_logging::{Type, logging};
-use serde_yaml_ng::{Mapping, Value};
+use serde_yaml_ng::{Mapping, Sequence, Value};
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash as _, Hasher as _};
 use std::sync::Arc;
@@ -53,10 +53,18 @@ pub struct RenderSettings {
     pub socks_enabled: bool,
     pub http_enabled: bool,
     pub enable_external_controller: bool,
+    pub process_rules: Vec<ProcessRule>,
     #[cfg(not(target_os = "windows"))]
     pub redir_enabled: bool,
     #[cfg(target_os = "linux")]
     pub tproxy_enabled: bool,
+}
+
+/// An application pinned to a policy, supplied by the caller and rendered as a `PROCESS-NAME` rule.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProcessRule {
+    pub process: String,
+    pub policy: String,
 }
 
 #[derive(Debug)]
@@ -392,6 +400,38 @@ fn ensure_tun_default_mtu(mut config: Mapping) -> Mapping {
     config
 }
 
+/// Prepends one `PROCESS-NAME` rule per application, ahead of the profile rules so an
+/// application wins over whatever the subscription would have matched.
+///
+/// Runs after `authoritative.enforce` on purpose: these rules belong to the app's own settings,
+/// so a profile script must not be able to discard them.
+fn apply_process_rules(mut config: Mapping, rules: &[ProcessRule]) -> Mapping {
+    let rendered: Sequence = rules
+        .iter()
+        .filter(|rule| !rule.process.trim().is_empty() && !rule.policy.trim().is_empty())
+        .map(|rule| {
+            Value::from(format!(
+                "PROCESS-NAME,{},{},no-resolve",
+                rule.process.trim(),
+                rule.policy.trim()
+            ))
+        })
+        .collect();
+    if rendered.is_empty() {
+        return config;
+    }
+
+    let existing = match config.remove("rules") {
+        Some(Value::Sequence(items)) => items,
+        _ => Sequence::new(),
+    };
+    let mut merged = rendered;
+    merged.extend(existing);
+    config.insert(Value::from("rules"), Value::Sequence(merged));
+
+    config
+}
+
 /// Merges the app's clash config over the profile; switches are parameters to keep it pure.
 fn merge_default_config(
     mut config: Mapping,
@@ -647,6 +687,7 @@ pub async fn render<Fut: Future<Output = ScriptOutcome> + Send>(
         socks_enabled,
         http_enabled,
         enable_external_controller,
+        process_rules,
         #[cfg(not(target_os = "windows"))]
         redir_enabled,
         #[cfg(target_os = "linux")]
@@ -701,6 +742,7 @@ pub async fn render<Fut: Future<Output = ScriptOutcome> + Send>(
 
     let discarded_keys = authoritative.overridden(&authoritative.fingerprints, &authoritative.current(&config));
     let config = authoritative.enforce(config);
+    let config = apply_process_rules(config, &process_rules);
     let config = ensure_tun_default_mtu(config);
     let config = ensure_lan_bind_address(config);
 
@@ -1676,5 +1718,73 @@ proxy-groups:
             .expect("proxies should be a sequence");
         assert_eq!(proxies.len(), 1);
         assert_eq!(proxies[0].as_str(), Some("DIRECT"));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used, clippy::panic, reason = "tests assert by panicking")]
+mod process_rule_tests {
+    use super::{Mapping, ProcessRule, Sequence, Value, apply_process_rules};
+
+    fn rules_of(config: &Mapping) -> &[Value] {
+        config
+            .get(Value::from("rules"))
+            .and_then(Value::as_sequence)
+            .expect("rules should be a sequence")
+    }
+
+    #[test]
+    fn app_rules_come_before_the_profile_rules() {
+        let mut config = Mapping::new();
+        config.insert(
+            Value::from("rules"),
+            Value::Sequence(Sequence::from(vec![Value::from("GEOIP,CN,DIRECT")])),
+        );
+
+        let result = apply_process_rules(
+            config,
+            &[ProcessRule {
+                process: "WeChat".into(),
+                policy: "SELECT".into(),
+            }],
+        );
+
+        assert_eq!(
+            rules_of(&result)[0],
+            Value::from("PROCESS-NAME,WeChat,SELECT,no-resolve")
+        );
+        assert_eq!(rules_of(&result)[1], Value::from("GEOIP,CN,DIRECT"));
+    }
+
+    #[test]
+    fn a_profile_without_rules_still_gets_them() {
+        let result = apply_process_rules(
+            Mapping::new(),
+            &[ProcessRule {
+                process: "Steam".into(),
+                policy: "DIRECT".into(),
+            }],
+        );
+
+        assert_eq!(rules_of(&result).len(), 1);
+    }
+
+    #[test]
+    fn an_incomplete_rule_is_dropped_rather_than_emitted_broken() {
+        let result = apply_process_rules(
+            Mapping::new(),
+            &[
+                ProcessRule {
+                    process: "  ".into(),
+                    policy: "DIRECT".into(),
+                },
+                ProcessRule {
+                    process: "Telegram".into(),
+                    policy: "".into(),
+                },
+            ],
+        );
+
+        assert!(result.get(Value::from("rules")).is_none());
     }
 }

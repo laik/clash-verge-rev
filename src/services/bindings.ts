@@ -331,6 +331,34 @@ export type IProfiles_Serialize = {
 /**  ### `verge.yaml` schema */
 export type IVerge = IVerge_Serialize | IVerge_Deserialize
 
+/**
+ *  One application routed to a policy group. `process` matches the executable name the Core
+ *  resolves for a connection, or its bundle identifier when the Core reports one.
+ */
+export type IVergeProcessRule =
+  | IVergeProcessRule_Serialize
+  | IVergeProcessRule_Deserialize
+
+/**
+ *  One application routed to a policy group. `process` matches the executable name the Core
+ *  resolves for a connection, or its bundle identifier when the Core reports one.
+ */
+export type IVergeProcessRule_Deserialize = {
+  uid?: string | null
+  process?: string | null
+  policy?: string | null
+}
+
+/**
+ *  One application routed to a policy group. `process` matches the executable name the Core
+ *  resolves for a connection, or its bundle identifier when the Core reports one.
+ */
+export type IVergeProcessRule_Serialize = {
+  uid: string | null
+  process: string | null
+  policy: string | null
+}
+
 export type IVergeTestItem =
   | IVergeTestItem_Serialize
   | IVergeTestItem_Deserialize
@@ -435,6 +463,8 @@ export type IVerge_Deserialize = {
   /**  自动检测当前节点延迟的间隔（分钟） */
   auto_delay_detection_interval_minutes?: number | null
   enable_builtin_enhanced?: boolean | null
+  /**  Per-application routing rules, rendered as `PROCESS-NAME` entries ahead of the profile rules. */
+  process_rules?: IVergeProcessRule_Deserialize[] | null
   proxy_layout_column?: number | null
   test_list?: IVergeTestItem_Deserialize[] | null
   /**  0: 不清理; 1: 1天；2: 7天; 3: 30天; 4: 90天 */
@@ -526,6 +556,8 @@ export type IVerge_Serialize = {
   /**  自动检测当前节点延迟的间隔（分钟） */
   auto_delay_detection_interval_minutes: number | null
   enable_builtin_enhanced: boolean | null
+  /**  Per-application routing rules, rendered as `PROCESS-NAME` entries ahead of the profile rules. */
+  process_rules?: IVergeProcessRule_Serialize[]
   proxy_layout_column: number | null
   test_list: IVergeTestItem_Serialize[] | null
   /**  0: 不清理; 1: 1天；2: 7天; 3: 30天; 4: 90天 */

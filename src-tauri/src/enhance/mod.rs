@@ -12,7 +12,7 @@ use crate::{
 };
 use anyhow::{Context as _, Result};
 use clash_verge_config_render::{
-    ChainItem, ChainType, RenderProfile, RenderSettings, RenderedConfig, ResultLog, SeqMap, render,
+    ChainItem, ChainType, ProcessRule, RenderProfile, RenderSettings, RenderedConfig, ResultLog, SeqMap, render,
 };
 use parking_lot::Mutex;
 use serde_yaml_ng::Mapping;
@@ -89,9 +89,20 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
         ref verge_socks_enabled,
         ref verge_http_enabled,
         ref enable_external_controller,
+        ref process_rules,
         ..
     } = **verge_arc;
     let enable_external_controller = enable_external_controller.unwrap_or(false);
+    let process_rules = process_rules
+        .iter()
+        .flatten()
+        .filter_map(|rule| {
+            Some(ProcessRule {
+                process: rule.process.clone()?,
+                policy: rule.policy.clone()?,
+            })
+        })
+        .collect();
     let dns_settings = verge_arc.dns_settings_for(profile_uid);
     let dns_override_confirmation = dns_settings.confirmation;
 
@@ -120,6 +131,7 @@ async fn get_config_values(profile_uid: &str) -> ConfigValues {
             socks_enabled,
             http_enabled,
             enable_external_controller,
+            process_rules,
             #[cfg(not(target_os = "windows"))]
             redir_enabled,
             #[cfg(target_os = "linux")]

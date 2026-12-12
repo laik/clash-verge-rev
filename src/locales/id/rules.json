@@ -8,7 +8,17 @@
         "update": "Perbarui"
       }
     },
-    "title": "Aturan"
+    "title": "Aturan",
+    "processRules": {
+      "trigger": "App Rules",
+      "dialogTitle": "Per-Application Rules",
+      "hint": "Rules for a whole application, placed ahead of the subscription rules. On macOS the process field takes a bundle identifier such as com.apple.Safari; elsewhere it takes the executable name.",
+      "empty": "No application rules yet.",
+      "add": "Add",
+      "close": "Done",
+      "remove": "Remove rule",
+      "processPlaceholder": "Process or bundle identifier"
+    }
   },
   "feedback": {
     "notifications": {

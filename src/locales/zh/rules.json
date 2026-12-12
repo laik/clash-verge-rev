@@ -8,7 +8,17 @@
         "update": "更新"
       }
     },
-    "title": "规则"
+    "title": "规则",
+    "processRules": {
+      "trigger": "应用规则",
+      "dialogTitle": "应用分流规则",
+      "hint": "按应用整体分流，规则排在订阅规则之前。macOS 上进程名填 bundle identifier，例如 com.apple.Safari；其他平台填可执行文件名。",
+      "empty": "还没有应用规则。",
+      "add": "添加",
+      "close": "完成",
+      "remove": "删除规则",
+      "processPlaceholder": "进程名或 bundle identifier"
+    }
   },
   "feedback": {
     "notifications": {

@@ -123,6 +123,10 @@ pub struct IVerge {
 
     pub enable_builtin_enhanced: Option<bool>,
 
+    /// Per-application routing rules, rendered as `PROCESS-NAME` entries ahead of the profile rules.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub process_rules: Option<Vec<IVergeProcessRule>>,
+
     pub proxy_layout_column: Option<u8>,
 
     pub test_list: Option<Vec<IVergeTestItem>>,
@@ -214,6 +218,16 @@ pub struct IVergeTestItem {
     pub name: Option<String>,
     pub icon: Option<String>,
     pub url: Option<String>,
+}
+
+/// One application routed to a policy group. `process` matches the executable name the Core
+/// resolves for a connection, or its bundle identifier when the Core reports one.
+#[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type)]
+#[serde(default)]
+pub struct IVergeProcessRule {
+    pub uid: Option<String>,
+    pub process: Option<String>,
+    pub policy: Option<String>,
 }
 
 #[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type)]
@@ -466,6 +480,7 @@ impl IVerge {
         patch_opt_field!(self, patch, enable_auto_delay_detection);
         patch_opt_field!(self, patch, auto_delay_detection_interval_minutes);
         patch_opt_field!(self, patch, enable_builtin_enhanced);
+        patch_opt_field!(self, patch, process_rules);
         patch_opt_field!(self, patch, proxy_layout_column);
         patch_opt_field!(self, patch, test_list);
         patch_opt_field!(self, patch, auto_log_clean);

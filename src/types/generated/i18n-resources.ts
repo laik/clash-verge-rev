@@ -718,6 +718,16 @@ export interface TranslationResources {
         }
       }
       page: {
+        processRules: {
+          add: string
+          close: string
+          dialogTitle: string
+          empty: string
+          hint: string
+          processPlaceholder: string
+          remove: string
+          trigger: string
+        }
         provider: {
           actions: {
             update: string
