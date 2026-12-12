@@ -61,7 +61,10 @@ export const ProcessRulesButton = () => {
     }
   })
 
-  const update = (uid: string, patch: Partial<IVergeProcessRule_Serialize>) => {
+  const setField = (
+    uid: string,
+    patch: Partial<IVergeProcessRule_Serialize>,
+  ) => {
     void save(
       rules.map((rule) => (rule.uid === uid ? { ...rule, ...patch } : rule)),
     )
@@ -99,6 +102,11 @@ export const ProcessRulesButton = () => {
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             {t('rules.page.processRules.hint')}
           </Typography>
+          {policies.length === 0 ? (
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              {t('rules.page.processRules.noPolicies')}
+            </Typography>
+          ) : null}
           {rules.length === 0 ? (
             <Typography variant="body2" color="text.secondary">
               {t('rules.page.processRules.empty')}
@@ -121,21 +129,23 @@ export const ProcessRulesButton = () => {
                   <Box sx={{ display: 'flex', gap: 1, width: '100%', pr: 6 }}>
                     <TextField
                       size="small"
-                      value={rule.process ?? ''}
+                      defaultValue={rule.process ?? ''}
                       placeholder={t(
                         'rules.page.processRules.processPlaceholder',
                       )}
-                      onChange={(e) =>
-                        rule.uid &&
-                        update(rule.uid, { process: e.target.value })
-                      }
+                      onBlur={(e) => {
+                        if (rule.uid && e.target.value !== rule.process) {
+                          setField(rule.uid, { process: e.target.value })
+                        }
+                      }}
                       sx={{ flex: 1 }}
                     />
                     <Select
                       size="small"
                       value={rule.policy ?? ''}
                       onChange={(e) =>
-                        rule.uid && update(rule.uid, { policy: e.target.value })
+                        rule.uid &&
+                        setField(rule.uid, { policy: e.target.value })
                       }
                       sx={{ minWidth: 140 }}
                     >

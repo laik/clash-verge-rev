@@ -724,6 +724,7 @@ export interface TranslationResources {
           dialogTitle: string
           empty: string
           hint: string
+          noPolicies: string
           processPlaceholder: string
           remove: string
           trigger: string

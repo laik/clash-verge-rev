@@ -397,6 +397,7 @@ export const translationKeys = [
   'rules.page.processRules.dialogTitle',
   'rules.page.processRules.hint',
   'rules.page.processRules.empty',
+  'rules.page.processRules.noPolicies',
   'rules.page.processRules.add',
   'rules.page.processRules.close',
   'rules.page.processRules.remove',
