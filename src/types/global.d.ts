@@ -554,6 +554,25 @@ interface WireGuardPeerOptions {
   reserved?: number[]
   'allowed-ips'?: string[]
 }
+// tailscale
+/**
+ * An embedded Tailscale node. The Core runs its own tsnet stack, so the node keeps
+ * its identity in `state-dir` independently of any system Tailscale client.
+ */
+interface IProxyTailscaleConfig extends IProxyBaseConfig {
+  name: string
+  type: 'tailscale'
+  hostname?: string
+  'auth-key'?: string
+  'control-url'?: string
+  'state-dir'?: string
+  ephemeral?: boolean
+  udp?: boolean
+  'accept-routes'?: boolean
+  'exit-node'?: string
+  'exit-node-allow-lan-access'?: boolean
+}
+
 // wireguard
 interface IProxyWireguardConfig extends IProxyBaseConfig, WireGuardPeerOptions {
   name: string
@@ -738,7 +757,8 @@ interface IProxyConfig
     IProxySudokuConfig,
     IProxyshadowsocksRConfig,
     IProxySmuxConfig,
-    IProxySnellConfig {
+    IProxySnellConfig,
+    IProxyTailscaleConfig {
   type:
     | 'ss'
     | 'ssr'
@@ -759,6 +779,7 @@ interface IProxyConfig
     | 'vless'
     | 'mieru'
     | 'sudoku'
+    | 'tailscale'
 }
 
 type IVergeConfig = Omit<

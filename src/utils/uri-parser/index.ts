@@ -6,6 +6,7 @@ import { URI_Hysteria2 } from './hysteria2'
 import { URI_SOCKS } from './socks'
 import { URI_SS } from './ss'
 import { URI_SSR } from './ssr'
+import { URI_Tailscale } from './tailscale'
 import { URI_Trojan } from './trojan'
 import { URI_TUIC } from './tuic'
 import { URI_VLESS } from './vless'
@@ -32,6 +33,8 @@ const URI_PARSERS: Record<string, UriParser> = {
   https: URI_HTTP,
   socks5: URI_SOCKS,
   socks: URI_SOCKS,
+  tailscale: URI_Tailscale,
+  ts: URI_Tailscale,
 }
 
 export default function parseUri(uri: string): IProxyConfig {
